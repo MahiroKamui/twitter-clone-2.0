@@ -1,3 +1,4 @@
+"use client"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -15,6 +16,10 @@ import {
 import { Input } from "@/components/ui/input"
 
 export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
+  function register(event: any) {
+    event.preventDefault()
+    console.log(event)
+  }
   return (
     <Card {...props}>
       <CardHeader>
@@ -24,23 +29,27 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form>
+        <form onSubmit={(e) => {register(e)}}>
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="name">Full Name</FieldLabel>
-              <Input id="name" type="text" placeholder="optional" required />
+              <FieldLabel htmlFor="name">Display name</FieldLabel>
+              <Input 
+                id="name" 
+                type="text" 
+              />
+              <FieldDescription>
+                Display name is optional, can be changed later
+              </FieldDescription>
             </Field>
             <Field>
-              <FieldLabel htmlFor="email">Email</FieldLabel>
+              <FieldLabel htmlFor="email">Username</FieldLabel>
               <Input
-                id="email"
-                type="email"
-                placeholder="username"
+                id="username"
+                type="text"
                 required
               />
               <FieldDescription>
-                We&apos;ll use this to contact you. We will not share your email
-                with anyone else.
+                Username is required, can not be changed later
               </FieldDescription>
             </Field>
             <Field>
@@ -60,11 +69,8 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
             <FieldGroup>
               <Field>
                 <Button type="submit">Create Account</Button>
-                <Button variant="outline" type="button">
-                  Sign up with Google
-                </Button>
                 <FieldDescription className="px-6 text-center">
-                  Already have an account? <a href="#">Sign in</a>
+                  Already have an account? <a href="/login">Sign in</a>
                 </FieldDescription>
               </Field>
             </FieldGroup>
